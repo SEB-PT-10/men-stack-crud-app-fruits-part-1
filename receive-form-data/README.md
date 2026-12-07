@@ -5,16 +5,7 @@
 
 **Learning objective:** By the end of this lesson, students will be able to inspect POST form submissions and convert checkbox data.
 
-## Problem: The browser sends a request, but we do not have a route to receive it
-
-Add the **Create** route. For now, we will only look at the submitted data.
-
-```js
-app.post('/fruits', (req, res) => {
-  console.log(req.body);
-  res.send(req.body);
-});
-```
+## Addressing `on`
 
 Visit `/fruits/new`. Submit a mango with the image URL from the [photo bank](../references/README.md#fruit-photo-bank) and check Ready to eat.
 
@@ -50,7 +41,5 @@ app.post('/fruits', (req, res) => {
 ```
 
 The conversion is useful in other apps too: a product might be in stock, an appointment might be confirmed, or a task might be complete.
-
-🎓 **You Do:** Submit two fruits, one checked and one unchecked. Confirm both responses now contain a Boolean. What happens if you remove `name="image"` from the input? Test it, then restore it.
 
 Our server now receives useful data. But where are we keeping it?

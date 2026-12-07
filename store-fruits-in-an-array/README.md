@@ -13,25 +13,44 @@ We already know a way to store multiple objects in JavaScript: an array. Add thi
 const fruits = [];
 ```
 
-Replace the Create route:
+```markdown
+## 🎓 You Do: Store Our Fruits
 
-```js
-app.post('/fruits', (req, res) => {
+We have created a `fruits` array. Update the existing POST route so that each form submission adds a fruit to this array.
+
+Your route should:
+
+- Keep the existing checkbox conversion.
+- Add the submitted fruit data to `fruits`.
+- Log the entire array in the terminal.
+- Send `"Fruit added!"` back to the browser.
+
+**Check your work:** Submit two different fruits without restarting the server. Your terminal should show an array containing both fruit objects.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<pre><code class="language-javascript">app.post('/fruits', (req, res) =&gt; {
   if (req.body.isReadyToEat === 'on') {
-    req.body.isReadyToEat = true;
+    req.body.isReadyToEat = true
   } else {
-    req.body.isReadyToEat = false;
+    req.body.isReadyToEat = false
   }
 
-  fruits.push(req.body);
-  console.log(fruits);
-  res.send('Fruit added!');
-});
-```
+  fruits.push(req.body)
+  console.log(fruits)
+  res.send('Fruit added!')
+})</code></pre>
 
+<p><code>fruits.push(req.body)</code> adds the submitted fruit object to the end of our array.</p>
+
+</details>
+```
 Submit two fruits without restarting the server. The terminal should show both objects in the array. The array is outside the route so we do not create a new empty array for every request.
 
 ## Problem: We can see the fruits in the terminal, but our users cannot
+
+We have an array of fruit objects that exists on `server.js` how can we list the array in our ejs file?  Remember our locals object *hint hint*
 
 Add the **Index** route:
 
@@ -41,7 +60,7 @@ app.get('/fruits', (req, res) => {
 });
 ```
 
-The left `fruits` is the name the EJS view will receive. The right `fruits` is our array in `server.js`. We are deliberately writing both names.
+The locals object key (left `fruits`) is the variable name the EJS view will receive. The value (right `fruits`) is our array in `server.js`. 
 
 ```bash
 touch views/fruits/index.ejs
