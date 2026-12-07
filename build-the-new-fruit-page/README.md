@@ -154,10 +154,10 @@ This route should:
 <details>
 <summary>💡 Show hints</summary>
 
-- Use `app.post()` to handle a POST request.
-- The form data is in `req.body`.
-- Use `console.log()` to inspect it in the terminal.
-- Use `res.send()` to send a response.
+   - Use `app.post()` to handle a POST request.
+   - The form data is in `req.body`.
+   - Use `console.log()` to inspect it in the terminal.
+   - Use `res.send()` to send a response.
 
 </details>
 
