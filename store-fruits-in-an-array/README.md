@@ -28,7 +28,7 @@ Your route should:
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
-
+<hr>
 <pre><code class="language-javascript">app.post('/fruits', (req, res) =&gt; {
   if (req.body.isReadyToEat === 'on') {
     req.body.isReadyToEat = true
@@ -43,6 +43,7 @@ Your route should:
 
 <p><code>fruits.push(req.body)</code> adds the submitted fruit object to the end of our array.</p>
 
+<hr>
 </details>
 
 <br>
@@ -75,7 +76,7 @@ Each card should contain:
 
 <details>
 <summary><strong>💡 View solution</strong></summary>
-
+<hr>
 <p>In <code>server.js</code>, add the Index route:</p>
 
 <pre><code class="language-javascript">app.get('/fruits', (req, res) =&gt; {
@@ -114,7 +115,7 @@ Each card should contain:
 &lt;/html&gt;</code></pre>
 
 <p><code>forEach()</code> repeats the card HTML for each fruit. We use <code>&lt;% %&gt;</code> to run the loop and <code>&lt;%= %&gt;</code> to insert each fruit’s values into the HTML.</p>
-
+<hr>
 </details>
 
 <br>
