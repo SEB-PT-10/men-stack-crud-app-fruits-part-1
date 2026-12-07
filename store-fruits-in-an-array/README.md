@@ -48,48 +48,73 @@ Your route should:
 ```
 Submit two fruits without restarting the server. The terminal should show both objects in the array. The array is outside the route so we do not create a new empty array for every request.
 
-## Problem: We can see the fruits in the terminal, but our users cannot
+## 🎓 You Do: Display Our Fruits
 
-We have an array of fruit objects that exists on `server.js` how can we list the array in our ejs file?  Remember our locals object *hint hint*
+We can see our fruits in the terminal, but our users cannot!
 
-Add the **Index** route:
+Build a page that displays the fruit objects stored in our `fruits` array.
 
-```js
-app.get('/fruits', (req, res) => {
-  res.render('fruits/index.ejs', { fruits: fruits });
-});
-```
+### Your challenge
 
-The locals object key (left `fruits`) is the variable name the EJS view will receive. The value (right `fruits`) is our array in `server.js`. 
+- Create `views/fruits/index.ejs` with the usual HTML boilerplate.
+- Add an **All Fruits** page title and heading.
+- Include our navigation partial and link to `/style.css`.
+- Create a **GET route for `/fruits`** that renders this page.
+- Pass the `fruits` array to the view using a **locals object**.
+- Loop through the array in EJS. Display each fruit’s name and image.
 
-```bash
-touch views/fruits/index.ejs
-```
+For our CSS to work, put all the fruit cards inside a `<div class="fruit-grid">`. Use an `<article class="fruit-card">` for each fruit.
 
-```html
-<!-- views/fruits/index.ejs -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Fruits</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <%- include('../partials/nav.ejs') %>
-  <h1>All Fruits</h1>
-  <div class="fruit-grid">
-    <% fruits.forEach((fruit) => { %>
-      <article class="fruit-card">
-        <img src="<%= fruit.image %>" alt="<%= fruit.name %>">
-        <h2><%= fruit.name %></h2>
-      </article>
-    <% }); %>
-  </div>
-</body>
-</html>
-```
+Each card should contain:
+
+- An image with the fruit’s image URL as its `src` and its name as the `alt` text.
+- An `<h2>` displaying the fruit’s name.
+
+**Check your work:** After saving your changes, use the form to add two fruits. Visit `/fruits` and confirm that both fruits appear with their names and images.
+
+<details>
+<summary><strong>💡 View solution</strong></summary>
+
+<p>In <code>server.js</code>, add the Index route:</p>
+
+<pre><code class="language-javascript">app.get('/fruits', (req, res) =&gt; {
+  res.render('fruits/index.ejs', { fruits: fruits })
+})</code></pre>
+
+<p>In the locals object, the left <code>fruits</code> is the variable name available in EJS. The right <code>fruits</code> is our array in <code>server.js</code>.</p>
+
+<p>Create the view:</p>
+
+<pre><code class="language-bash">touch views/fruits/index.ejs</code></pre>
+
+<p>In <code>views/fruits/index.ejs</code>:</p>
+
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;All Fruits&lt;/title&gt;
+  &lt;link rel="stylesheet" href="/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;%- include('../partials/nav.ejs') %&gt;
+  &lt;h1&gt;All Fruits&lt;/h1&gt;
+
+  &lt;div class="fruit-grid"&gt;
+    &lt;% fruits.forEach((fruit) =&gt; { %&gt;
+      &lt;article class="fruit-card"&gt;
+        &lt;img src="&lt;%= fruit.image %&gt;" alt="&lt;%= fruit.name %&gt;"&gt;
+        &lt;h2&gt;&lt;%= fruit.name %&gt;&lt;/h2&gt;
+      &lt;/article&gt;
+    &lt;% }) %&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+<p><code>forEach()</code> repeats the card HTML for each fruit. We use <code>&lt;% %&gt;</code> to run the loop and <code>&lt;%= %&gt;</code> to insert each fruit’s values into the HTML.</p>
+
+</details>
 
 Add to `public/style.css`:
 
