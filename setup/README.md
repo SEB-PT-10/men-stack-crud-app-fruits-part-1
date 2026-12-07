@@ -24,11 +24,10 @@ npm init -y
 npm i express ejs morgan
 ```
 
-Create the necessary folders and files for getting started, **including** a `.gitignore` file, which will ensure we don't save our node_modules or sensitive data to GitHub.com:
+Create your server file, **as well as** a `.gitignore` file, which will ensure we don't save our node_modules or sensitive data to GitHub.com:
 
 ```bash
-mkdir -p views/fruits views/partials
-touch server.js views/home.ejs views/partials/nav.ejs .gitignore
+touch server.js .gitignore
 ```
 
 Open VSCode:

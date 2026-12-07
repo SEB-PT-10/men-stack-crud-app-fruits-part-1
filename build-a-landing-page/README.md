@@ -5,19 +5,20 @@
 
 **Learning objective:** By the end of this lesson, students will be able to render a homepage with a navigation partial.
 
-## Problem: Users need a place to start
+## Users need a place to start
 
-We already know how to render an EJS file. Replace our temporary home route:
+Let's build a homepage and navbar partial to use throughout our application:
 
-```js
-app.get('/', (req, res) => {
-  res.render('home.ejs');
-});
+```bash
+mkdir views
+mkdir views/fruits views/partials
 ```
 
-Keep the `.ejs` extension in every `res.render()` call, as in `res.render('home.ejs')`. Express uses that extension to select the installed EJS package.
+```bash
+touch views/home.ejs views/partials/nav.ejs
+```
 
-Use our familiar navbar partial. For now, the two fruit links will not work until we build those routes.
+Let's add our HTML to our ejs files:
 
 ```html
 <!-- views/partials/nav.ejs -->
@@ -46,8 +47,14 @@ Use our familiar navbar partial. For now, the two fruit links will not work unti
 </html>
 ```
 
+We already know how to render an EJS file. Replace our temporary home route:
+
+```js
+app.get('/', (req, res) => {
+  res.render('home.ejs')
+})
+```
+
 [Homepage photo by Galvão Menacho on Pexels](https://www.pexels.com/photo/assorted-fruits-in-baskets-2706845/).
 
 Save your files and visit `/`. You should see the homepage, photo and navigation links. The page is still unstyled. We will connect a stylesheet next.
-
-🎓 **You Do:** Change the welcome text and refresh the browser. Confirm that Home returns to `/`. The fruit links will work after we build those routes.
