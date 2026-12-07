@@ -55,6 +55,6 @@ app.get('/', (req, res) => {
 })
 ```
 
-[Homepage photo by Galvão Menacho on Pexels](https://www.pexels.com/photo/assorted-fruits-in-baskets-2706845/).
+[Homepage photo by AXP Photography](https://www.pexels.com/photo/large-selection-of-fruit-at-the-market-stall-19227990/).
 
 Save your files and visit `/`. You should see the homepage, photo and navigation links. The page is still unstyled. We will connect a stylesheet next.
