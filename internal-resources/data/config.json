@@ -1,0 +1,235 @@
+{
+  "org": {
+    "friendlyName": "Modular Curriculum All Courses",
+    "name": "modular-curriculum-all-courses"
+  },
+  "repo": {
+    "friendlyName": "Fruits Part 1: Forms, CSS and Arrays",
+    "name": "men-stack-crud-app-fruits-part-1",
+    "type": "Lesson",
+    "about": "Build an Express and EJS app for a fruit shop. Practice form submissions, connect a stylesheet for the first time in Express, and display fruit objects from an array. Finish by observing what happens to the data when the server restarts.",
+    "starterCode": "",
+    "solutionCode": "",
+    "deployedSite": ""
+  },
+  "courses": [
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "Set up and run an Express application with nodemon",
+          "learningObjective": "Set up and run an Express application with nodemon",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        },
+        {
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "Describe the purpose of a CRUD application",
+          "learningObjective": "Describe the purpose of a CRUD application",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 5
+        },
+        {
+          "friendlyName": "Build a Landing Page",
+          "dirName": "build-a-landing-page",
+          "type": "Content",
+          "skill": "Render a homepage with a navigation partial",
+          "learningObjective": "Render a homepage with a navigation partial",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        },
+        {
+          "friendlyName": "Add a Stylesheet",
+          "dirName": "add-a-stylesheet",
+          "type": "Content",
+          "skill": "Serve CSS from Express and link it to an EJS page",
+          "learningObjective": "Serve a CSS file from Express and link it to an EJS page",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        },
+        {
+          "friendlyName": "Build the New Fruit Page",
+          "dirName": "build-the-new-fruit-page",
+          "type": "Content",
+          "skill": "Create an EJS form that sends a POST request",
+          "learningObjective": "Create an EJS form that sends a POST request",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 12
+        },
+        {
+          "friendlyName": "Receive Form Data",
+          "dirName": "receive-form-data",
+          "type": "Content",
+          "skill": "Inspect POST form submissions and convert checkbox data",
+          "learningObjective": "Inspect POST form submissions and convert checkbox data",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 12
+        },
+        {
+          "friendlyName": "Store Fruits in an Array",
+          "dirName": "store-fruits-in-an-array",
+          "type": "Content",
+          "skill": "Store submitted objects in memory and render an Index page",
+          "learningObjective": "Store submitted objects in memory and render an Index page",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 20
+        },
+        {
+          "friendlyName": "Part 1 Checkpoint",
+          "dirName": "recap",
+          "type": "Content",
+          "skill": "Verify forms, CSS and array storage",
+          "learningObjective": "Verify forms, CSS and array storage",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": false,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    },
+    {
+      "name": "seb",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "Set up and run an Express application with nodemon",
+          "learningObjective": "Set up and run an Express application with nodemon",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        },
+        {
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "Describe the purpose of a CRUD application",
+          "learningObjective": "Describe the purpose of a CRUD application",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 5
+        },
+        {
+          "friendlyName": "Build a Landing Page",
+          "dirName": "build-a-landing-page",
+          "type": "Content",
+          "skill": "Render a homepage with a navigation partial",
+          "learningObjective": "Render a homepage with a navigation partial",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        },
+        {
+          "friendlyName": "Add a Stylesheet",
+          "dirName": "add-a-stylesheet",
+          "type": "Content",
+          "skill": "Serve CSS from Express and link it to an EJS page",
+          "learningObjective": "Serve a CSS file from Express and link it to an EJS page",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        },
+        {
+          "friendlyName": "Build the New Fruit Page",
+          "dirName": "build-the-new-fruit-page",
+          "type": "Content",
+          "skill": "Create an EJS form that sends a POST request",
+          "learningObjective": "Create an EJS form that sends a POST request",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 12
+        },
+        {
+          "friendlyName": "Receive Form Data",
+          "dirName": "receive-form-data",
+          "type": "Content",
+          "skill": "Inspect POST form submissions and convert checkbox data",
+          "learningObjective": "Inspect POST form submissions and convert checkbox data",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 12
+        },
+        {
+          "friendlyName": "Store Fruits in an Array",
+          "dirName": "store-fruits-in-an-array",
+          "type": "Content",
+          "skill": "Store submitted objects in memory and render an Index page",
+          "learningObjective": "Store submitted objects in memory and render an Index page",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 20
+        },
+        {
+          "friendlyName": "Part 1 Checkpoint",
+          "dirName": "recap",
+          "type": "Content",
+          "skill": "Verify forms, CSS and array storage",
+          "learningObjective": "Verify forms, CSS and array storage",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 10
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": false,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    }
+  ]
+}

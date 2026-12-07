@@ -1,0 +1,13 @@
+{
+  "name": "men-stack-crud-app-fruits-part-1",
+  "version": "1.0.0",
+  "description": "Build an Express and EJS app for a fruit shop. Practice form submissions, connect a stylesheet for the first time in Express, and display fruit objects from an array. Finish by observing what happens to the data when the server restarts.",
+  "scripts": {
+    "mdv": "node md-validate.js"
+  },
+  "type": "module",
+  "author": "General Assembly",
+  "devDependencies": {
+    "ga-mdlint": "^1.0.5"
+  }
+}
