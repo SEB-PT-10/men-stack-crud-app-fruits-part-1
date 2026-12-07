@@ -12,7 +12,7 @@ Paste a direct image URL into the Image URL field, not the photo page address. T
 | Apple | [mali maeder](https://www.pexels.com/photo/red-and-orange-apple-fruit-102104/) | `https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg?auto=compress&dpr=1&h=750&w=1260` |
 | Banana | [Roman Odintsov](https://www.pexels.com/photo/close-up-photo-of-banana-fruit-4869141/) | `https://images.pexels.com/photos/4869141/pexels-photo-4869141.jpeg?auto=compress&dpr=1&h=750&w=1260` |
 | Mango | [Gustavo Fring](https://www.pexels.com/photo/close-up-photo-of-mango-fruit-7156058/) | `https://images.pexels.com/photos/7156058/pexels-photo-7156058.jpeg?auto=compress&dpr=1&h=750&w=1260` |
-| Homepage | [Galvão Menacho](https://www.pexels.com/photo/assorted-fruits-in-baskets-2706845/) | `https://images.pexels.com/photos/2706845/pexels-photo-2706845.jpeg?auto=compress&dpr=1&h=750&w=1260` |
+| Homepage | [Galvão Menacho](https://www.pexels.com/photo/large-selection-of-fruit-at-the-market-stall-19227990/) | `https://images.pexels.com/photos/19227990/pexels-photo-19227990.jpeg?auto=compress&dpr=1&h=750&w=1260` |
 
 ## Documentation
 
