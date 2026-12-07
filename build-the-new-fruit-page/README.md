@@ -4,61 +4,116 @@
 </h1>
 
 **Learning objective:** By the end of this lesson, students will be able to create an EJS form that sends a POST request.
+## 🎓 You Do: Let a User Add a Fruit
 
-## Problem: How can a user add a fruit?
+**Learning objective:** Build a form, display it using an Express route, and receive the submitted data.
 
-There are two jobs: show the form, then receive its data. These are two different requests.
+We need to complete two jobs:
+
+1. Show the user a form.
+2. Receive the information they submit.
+
+Use your HTML Forms lesson for support. Work through each step and check your progress before continuing.
+
+### 1. Organize our fruit pages
+
+Until now, we have placed our pages directly inside `views`.
+
+As our app grows, we will have several pages related to fruits: a form for adding a fruit, a list of fruits, and a page showing one fruit.
+
+We will keep these pages together in a folder named `fruits`, inside `views`.
+
+From your project’s root folder, run:
 
 ```bash
+mkdir -p views/fruits
 touch views/fruits/new.ejs
 ```
 
-Add the **New** route:
+> 💡 `mkdir -p` also works if the folder already exists.
 
-```js
-app.get('/fruits/new', (req, res) => {
-  res.render('fruits/new.ejs');
-});
-```
+Our new page is located at `views/fruits/new.ejs`. Keep `home.ejs` and the `partials` folder where they are.
 
-Create the form. This should feel familiar from HTML Forms!
+### 2. Prepare the page
+
+In `views/fruits/new.ejs`:
+
+- Add the usual HTML boilerplate.
+- Set the page title to **Add a Fruit**.
+- Add an `<h1>` containing **Add a Fruit**.
+- Link to our stylesheet:
 
 ```html
-<!-- views/fruits/new.ejs -->
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Add a Fruit</title>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <%- include('../partials/nav.ejs') %>
-  <h1>Add a Fruit</h1>
-  <form action="/fruits" method="POST">
-    <label for="name">Fruit name:</label>
-    <input type="text" id="name" name="name" required>
-
-    <label for="image">Image URL:</label>
-    <input type="url" id="image" name="image" required>
-
-    <div>
-      <input type="checkbox" id="is-ready" name="isReadyToEat">
-      <label for="is-ready">Ready to eat?</label>
-    </div>
-
-    <button type="submit">Add Fruit</button>
-  </form>
-</body>
-</html>
+<link rel="stylesheet" href="/style.css">
 ```
 
-> 💡 The form is at `/fruits/new`, but its `action` is `/fruits`. One route shows the form; another route will receive the submission. `name` becomes the key in `req.body`. The `id` connects an input to its label.
+Include the navigation partial inside the `<body>`, before your heading:
 
-## Make the form easy to use
+```ejs
+<%- include('../partials/nav.ejs') %>
+```
 
-Add to `public/style.css`:
+> 💡 This page is inside `views/fruits`. The `../` means “go up one folder” to `views`, then look inside `partials` for `nav.ejs`.
+
+### 3. Display the page
+
+In `server.js`, write a **GET route** for `/fruits/new`.
+
+Inside its callback, render the new page.
+
+**Hint:** Express already looks inside `views`. Include the folder name when choosing the file:
+
+```js
+res.render('fruits/new.ejs')
+```
+
+You still need to write the route around this line!
+
+> 💡 Creating a folder inside `views` organizes our files. We still need to write a route to display the page.
+
+**Check your progress:** With the server running using `nodemon server.js`, visit `http://localhost:3000/fruits/new`.
+
+You should see your heading and navigation.
+
+### 4. Build the form
+
+Below the heading, create a form that sends a **POST request to `/fruits`**.
+
+Use the correct `action` and `method` attributes.
+
+Add these inputs:
+
+| Label text | Input `type` | Input `id` | Input `name` | Required? |
+| ---------- | ------------ | ---------- | ------------ | --------- |
+| Fruit name: | `text` | `name` | `name` | Yes |
+| Image URL: | `url` | `image` | `image` | Yes |
+| Ready to eat? | `checkbox` | `is-ready` | `isReadyToEat` | No |
+
+Finish with a submit button containing **Add Fruit**.
+
+#### A reminder about labels
+
+Here is the first field to get you started:
+
+```html
+<label for="name">Fruit name:</label>
+<input type="text" id="name" name="name" required>
+```
+
+Repeat this pattern for the other fields.
+
+- `for` connects the label to an input with a matching `id`.
+- `name` determines the property name we receive in `req.body`.
+
+For the checkbox, place the input first and its label second. Put both inside one `<div>` so they stay together when we style the form.
+
+> 💡 Leave the checkbox’s `value` attribute out for now. We will investigate the data it sends next.
+
+### 5. Style the form
+
+Our CSS can select these elements directly. You do not need to add any classes.
+
+Add these rules to `public/style.css` if they are not already there:
 
 ```css
 form {
@@ -81,6 +136,48 @@ button {
 }
 ```
 
-Visit `/fruits/new`. Try clicking a label and submitting without a name. Notice the browser's validation. Try submitting a valid form: `Cannot POST /fruits` is expected until we create the POST route. Use a real image URL from the [photo bank](../references/README.md#fruit-photo-bank).
+**Check your progress:**
 
-🎓 **You Do:** Before the next section, predict the keys of the object we should receive on the server. Why would a product listing website also ask for an image URL?
+- Refresh the page and confirm the styling appears.
+- Click the **Fruit name** label. The input should receive focus.
+- Click **Ready to eat?**. The checkbox should toggle.
+- Try submitting without a fruit name. The browser should ask you to complete it.
+
+### 6. Receive the submitted data
+
+Now write another route in `server.js`.
+
+This route should:
+
+1. Handle a **POST request to `/fruits`**.
+2. Log the submitted data in the terminal.
+3. Send the submitted data back to the browser.
+
+Use your HTML Forms lesson to build it yourself.
+
+**Hints:**
+
+- Use `app.post()` to handle a POST request.
+- The submitted information is in `req.body`.
+- Use `console.log()` to inspect it in the terminal.
+- Use `res.send()` to send a response.
+
+Check that this middleware is already above your routes. Add it only if it is missing:
+
+```js
+app.use(express.urlencoded({ extended: false }))
+```
+
+### 7. Test the complete journey
+
+Visit `/fruits/new` and submit:
+
+- A fruit name.
+- An image URL from our fruit photo bank.
+- A checked **Ready to eat?** checkbox.
+
+Confirm that the submitted data appears in both the terminal and browser.
+
+Return to `/fruits/new` and submit another fruit with the checkbox unchecked. Compare the two results. We will explain the checkbox’s behavior next.
+
+> ✅ We can now display a form and receive its data. We have not saved the fruit yet.
