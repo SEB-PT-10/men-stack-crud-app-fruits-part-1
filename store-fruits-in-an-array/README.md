@@ -13,7 +13,6 @@ We already know a way to store multiple objects in JavaScript: an array. Add thi
 const fruits = [];
 ```
 
-```markdown
 ## 🎓 You Do: Store Our Fruits
 
 We have created a `fruits` array. Update the existing POST route so that each form submission adds a fruit to this array.
@@ -45,7 +44,7 @@ Your route should:
 <p><code>fruits.push(req.body)</code> adds the submitted fruit object to the end of our array.</p>
 
 </details>
-```
+
 Submit two fruits without restarting the server. The terminal should show both objects in the array. The array is outside the route so we do not create a new empty array for every request.
 
 ## 🎓 You Do: Display Our Fruits
