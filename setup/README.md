@@ -9,18 +9,35 @@
 
 In Git Bash (Windows) or Terminal (macOS), navigate to your lectures folder. Create an empty GitHub repository named `men-stack-crud-app-fruits`, then clone it using the URL from GitHub.
 
+Replace `YOUR_REPOSITORY_URL` with your own clone URL. 
+
 ```bash
 cd ~/code/ga/lectures
 git clone YOUR_REPOSITORY_URL
+```
+
+Navigate into your cloned repository, initialize a node project and install our first dependencies:
+
+```bash
 cd men-stack-crud-app-fruits
 npm init -y
-npm i express ejs
+npm i express ejs morgan
+```
+
+Create the necessary folders and files for getting started, **including** a `.gitignore` file, which will ensure we don't save our node_modules or sensitive data to GitHub.com:
+
+```bash
 mkdir -p views/fruits views/partials
 touch server.js views/home.ejs views/partials/nav.ejs .gitignore
+```
+
+Open VSCode:
+
+```bash
 code .
 ```
 
-Replace `YOUR_REPOSITORY_URL` with your own clone URL. In `.gitignore`, add:
+In `.gitignore`, add:
 
 ```text
 node_modules
@@ -29,23 +46,27 @@ node_modules
 
 ## Start our server
 
-Start with the Express and form middleware we already know. We will add a stylesheet after building our homepage.
+Start with the Express and form middleware we already know. We will also use **Morgan** to log incoming requests in our terminal.
 
 ```js
 // server.js
-const express = require('express');
-const app = express();
+const express = require('express')
+const morgan = require('morgan')
+const app = express()
 
-app.use(express.urlencoded({ extended: false }));
+app.use(morgan('dev'))
+app.use(express.urlencoded({ extended: false }))
 
 app.get('/', (req, res) => {
-  res.send('Our Fruits app is running!');
-});
+  res.send('Our Fruits app is running!')
+})
 
 app.listen(3000, () => {
-  console.log('Listening on port 3000');
-});
+  console.log('Listening on port 3000')
+})
 ```
+
+`app.use(morgan('dev'))` logs each request’s method, URL, status code, and response time. `'dev'` selects a short, readable log format.
 
 Use the nodemon command from Intro to Express. Run it from the folder containing `server.js`:
 
@@ -55,8 +76,5 @@ nodemon server.js
 
 Visit [http://localhost:3000](http://localhost:3000). Confirm that the message appears and the terminal says `Listening on port 3000`.
 
-> 💡 Keep nodemon running while we work. Saving a JavaScript file restarts the server automatically. Refresh the browser to see the result. Changes to EJS or CSS usually only need a browser refresh. To restart deliberately, type `rs` in the running nodemon terminal and press Enter. Use Ctrl+C to stop it.
 
-Keep all new routes below the middleware and above `app.listen()`.
-
-🎓 **You Do:** Change the home route's message and save. Watch nodemon restart, then refresh the browser. Explain how `express.urlencoded()` will help us read form submissions.
+We will add a stylesheet after building our homepage.
