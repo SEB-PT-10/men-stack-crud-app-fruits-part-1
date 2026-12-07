@@ -7,18 +7,20 @@
 
 ## What are we building?
 
-Imagine you work at a small fruit shop in Manama. Staff want a simple website to track their fruits. They should be able to add a fruit, see the fruits they have, change information about a fruit, and remove a fruit.
+Imagine you work at a small fruit shop. Staff want a simple website to track their fruits. They should be able to add a fruit, see the fruits they have, change information about a fruit, and remove a fruit.
 
 These four operations are called **CRUD**:
 
-| Operation | Our Fruits app | Other applications |
-| --- | --- | --- |
-| Create | Add a fruit | Book an appointment |
-| Read | View fruits | View a list of products |
-| Update | Change a fruit's details | Change a delivery address |
-| Delete | Remove a fruit | Cancel a reservation |
+| Operation | Our Fruits app |
+| --- | --- |
+| Create | Add a fruit |
+| Read | View fruits |
+| Update | Change a fruit's details |
+| Delete | Remove a fruit | 
 
-A fruit will have three properties:
+CRUD operations are behind most major features of websites, such as booking appointments, viewing lists of products, changing payment methods or delivery addresses, canceling a reservation, etc.
+
+A fruit will have three properties - the object below is a preview of code we will use later in our application when we begin to use a database to persist data.
 
 ```js
 {
@@ -28,8 +30,6 @@ A fruit will have three properties:
 }
 ```
 
-The `image` is a string: the address of a photo, not the photo itself. The example address above is only an illustration; we will provide real photo links later.
+The `image` is a string: the address of a photo, not the photo itself.
 
 We will build this app one feature at a time. First, we will use JavaScript and forms we already know. Later, we will discover why we need a database.
-
-🎓 **You Do:** Think of an online store or a clinic booking system. Give an example of each CRUD operation.
