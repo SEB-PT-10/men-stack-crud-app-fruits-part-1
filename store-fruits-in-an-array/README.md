@@ -45,6 +45,8 @@ Your route should:
 
 </details>
 
+<br>
+
 Submit two fruits without restarting the server. The terminal should show both objects in the array. The array is outside the route so we do not create a new empty array for every request.
 
 ## 🎓 You Do: Display Our Fruits
@@ -114,6 +116,8 @@ Each card should contain:
 <p><code>forEach()</code> repeats the card HTML for each fruit. We use <code>&lt;% %&gt;</code> to run the loop and <code>&lt;%= %&gt;</code> to insert each fruit’s values into the HTML.</p>
 
 </details>
+
+<br>
 
 Add to `public/style.css`:
 
