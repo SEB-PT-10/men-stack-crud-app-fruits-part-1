@@ -169,7 +169,7 @@ This route should:
 Visit `/fruits/new` and submit:
 
 - A fruit name.
-- An image URL from our fruit photo bank.
+- An image URL from our fruit [photo bank](./../references/README.md).
 - A checked **Ready to eat?** checkbox.
 
 Confirm that the submitted data appears in both the terminal and browser.
