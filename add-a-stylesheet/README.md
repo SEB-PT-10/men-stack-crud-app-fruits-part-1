@@ -9,6 +9,26 @@
 
 We already know how to write CSS. In an Express app, the browser also needs a way to request the stylesheet from our server.
 
+When the browser receives an HTML page, it reads the `<link>` tag and sends **another request** for the CSS file. However, placing a file inside our project does not automatically make it available to the browser. We need to tell Express which files it can send.
+
+We group files such as **stylesheets, images, and browser JavaScript** in a folder usually named `public`. Then we add:
+
+```javascript
+app.use(express.static('public'))
+```
+
+This tells Express: **“When a request matches a file inside `public`, send that file to the browser.”** We do not need to write a separate route for each file.
+
+For example, a file saved at `public/css/style.css` can be requested using:
+
+```html
+<link rel="stylesheet" href="/css/style.css">
+```
+
+Notice that `public` is not part of the URL.
+
+> 💡 These are called **static files** because Express sends them as stored, without building their contents using EJS.
+
 ### 1. Create the file
 
 Keep nodemon running. Open a second terminal in the same project folder and run:
@@ -31,10 +51,8 @@ body {
 In `server.js`, add this below `express.urlencoded()` and above the routes:
 
 ```js
-app.use(express.static('public'));
+app.use(express.static('public'))
 ```
-
-`express.static('public')` tells Express where to look for requested files. When the browser requests `/style.css`, this middleware sends `public/style.css`.
 
 Save `server.js` and let nodemon restart. Open [http://localhost:3000/style.css](http://localhost:3000/style.css). You should see the CSS text. This confirms that Express can serve the file.
 
@@ -57,8 +75,6 @@ The URL starts from the site's root, so the same link will work on our later fru
 ### 4. Confirm the connection
 
 Refresh `/`. The background should now be pale green. If it is unchanged, check the stylesheet URL directly, then check the `<link>` in `home.ejs`.
-
-🎓 **You Do:** Change the background to `lightblue`, save the CSS file and refresh the browser. Confirm the color changes, then restore `#f8faf5`.
 
 ## Add a few useful styles
 
