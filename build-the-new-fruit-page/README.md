@@ -61,7 +61,7 @@ In `server.js`, write a **GET route** for `/fruits/new`.
 
 Inside its callback, render the new page.
 
-**Hint:** Express already looks inside `views`. Include the folder name when choosing the file:
+**Hint:** Express already looks inside `views`. Include the `fruits/` folder name when choosing the file:
 
 ```js
 res.render('fruits/new.ejs')
@@ -89,9 +89,9 @@ Add these inputs:
 | Image URL: | `url` | `image` | `image` | Yes |
 | Ready to eat? | `checkbox` | `is-ready` | `isReadyToEat` | No |
 
-Finish with a submit button containing **Add Fruit**.
+Finish with a submit button with the text **Add Fruit**.
 
-#### A reminder about labels
+#### Label tags are best practice
 
 Here is the first field to get you started:
 
@@ -111,9 +111,7 @@ For the checkbox, place the input first and its label second. Put both inside on
 
 ### 5. Style the form
 
-Our CSS can select these elements directly. You do not need to add any classes.
-
-Add these rules to `public/style.css` if they are not already there:
+Add these rules to `public/style.css`:
 
 ```css
 form {
@@ -153,20 +151,16 @@ This route should:
 2. Log the submitted data in the terminal.
 3. Send the submitted data back to the browser.
 
-Use your HTML Forms lesson to build it yourself.
-
-**Hints:**
+<details>
+<summary>💡 Show hints</summary>
 
 - Use `app.post()` to handle a POST request.
-- The submitted information is in `req.body`.
+- The form data is in `req.body`.
 - Use `console.log()` to inspect it in the terminal.
 - Use `res.send()` to send a response.
 
-Check that this middleware is already above your routes. Add it only if it is missing:
+</details>
 
-```js
-app.use(express.urlencoded({ extended: false }))
-```
 
 ### 7. Test the complete journey
 
